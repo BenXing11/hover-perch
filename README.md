@@ -150,6 +150,7 @@ is a 60° self-supporting flank by design.
 | Slicer screenshots | [`shots/slicer_preview.png`](shots/slicer_preview.png) · [`slicer_prepare.png`](shots/slicer_prepare.png) · [`slicer_support.png`](shots/slicer_support.png) |
 | G-code | [`out/gcode/plate_1.gcode`](out/gcode/plate_1.gcode) |
 | CAD renders (3) | [`renders/hero.png`](renders/hero.png) · [`renders/exploded.png`](renders/exploded.png) · [`renders/studio.png`](renders/studio.png) |
+| Project thumbnail (16:9) | [`renders/thumbnail.png`](renders/thumbnail.png) — 1600 × 900, for the submission card |
 | CAD feature tree | [`design/feature_tree.png`](design/feature_tree.png) |
 | Write-up | this file, [`design/DESIGN_SPEC.md`](design/DESIGN_SPEC.md), [`design/CALCULATIONS.md`](design/CALCULATIONS.md) |
 

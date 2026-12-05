@@ -6,6 +6,7 @@ blender -b -P renders/render.py -- <assembly.stl> <out.png> [hero|exploded|studi
   hero      product in use: desk, headphones, desk-edge clamp
   exploded  the three printed parts separated along the screw axis
   studio    body only, neutral background (for the feature-tree sheet)
+  thumb     16:9 card image, 1600 x 900 (for the submission thumbnail)
 """
 
 import math
@@ -124,7 +125,7 @@ hi = Vector((max(v.x for v in pts), max(v.y for v in pts), max(v.z for v in pts)
 centre = (lo + hi) / 2
 
 # ---------------------------------------------------------------- props
-if PRESET == "hero":
+if PRESET in ("hero", "thumb"):
     bpy.ops.mesh.primitive_cube_add(size=1, location=(-0.31, 0, -0.0124))
     desk = bpy.context.object
     desk.scale = (0.62, 0.90, 0.0248)
@@ -207,6 +208,10 @@ if PRESET == "hero":
     target = Vector((0.035, 0, -0.020))
     cam.location = target + Vector((0.49, -0.60, 0.27))
     cam_data.lens = 62
+elif PRESET == "thumb":
+    target = Vector((0.055, 0, -0.052))
+    cam.location = target + Vector((0.455, -0.673, 0.118))
+    cam_data.lens = 50
 elif PRESET == "exploded":
     target = Vector((0.035, 0, -0.048))
     cam.location = target + Vector((0.37, -0.47, 0.19))
@@ -244,6 +249,9 @@ scene.cycles.samples = 96
 scene.cycles.use_denoising = True
 scene.render.resolution_x = 1000
 scene.render.resolution_y = 1250
+if PRESET == "thumb":
+    scene.render.resolution_x = 1600
+    scene.render.resolution_y = 900
 scene.view_settings.view_transform = "AgX"
 scene.view_settings.look = "AgX - Medium High Contrast"
 scene.view_settings.exposure = -1.2

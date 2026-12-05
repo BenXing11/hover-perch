@@ -38,6 +38,7 @@ FILES = [
     "renders/hero.png",
     "renders/exploded.png",
     "renders/studio.png",
+    "renders/thumbnail.png",
     # design
     "design/feature_tree.png",
     "design/DESIGN_SPEC.md",
