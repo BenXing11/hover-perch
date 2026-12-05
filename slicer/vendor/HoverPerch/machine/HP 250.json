@@ -1,0 +1,12 @@
+{
+  "type": "machine_model",
+  "name": "Hover Perch 250",
+  "model_id": "hover-perch-250",
+  "nozzle_diameter": "0.4",
+  "machine_tech": "FFF",
+  "family": "HP",
+  "bed_model": "",
+  "bed_texture": "",
+  "hotend_model": "",
+  "default_materials": "HP PLA"
+}

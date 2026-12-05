@@ -1,0 +1,42 @@
+{
+  "name": "HoverPerch",
+  "version": "01.00.00.00",
+  "force_update": "0",
+  "description": "Hover Perch competition slice profile",
+  "machine_model_list": [
+    {
+      "name": "Hover Perch 250",
+      "sub_path": "machine/HP 250.json"
+    }
+  ],
+  "machine_list": [
+    {
+      "name": "fdm_machine_common",
+      "sub_path": "machine/fdm_machine_common.json"
+    },
+    {
+      "name": "HP 250 0.4 nozzle",
+      "sub_path": "machine/HP 250 0.4 nozzle.json"
+    }
+  ],
+  "process_list": [
+    {
+      "name": "fdm_process_common",
+      "sub_path": "process/fdm_process_common.json"
+    },
+    {
+      "name": "fdm_process_marlin_common",
+      "sub_path": "process/fdm_process_marlin_common.json"
+    },
+    {
+      "name": "HP 0.20 Strength",
+      "sub_path": "process/HP 0.20 Strength.json"
+    }
+  ],
+  "filament_list": [
+    {
+      "name": "HP PLA",
+      "sub_path": "filament/HP PLA.json"
+    }
+  ]
+}

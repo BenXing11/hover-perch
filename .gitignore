@@ -1,0 +1,12 @@
+# packaged duplicates of the files above
+submission/
+*.zip
+
+# generated / scratch
+_writeup.html
+.edge-pdf/
+*.log
+shots/_*.png
+renders/_*.png
+__pycache__/
+*.pyc
