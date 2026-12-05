@@ -267,16 +267,6 @@ if PRESET in ("hero", "thumb"):
                  c[1] + r * math.sin(math.radians(a0 + (a1 - a0) * k / n)))
                 for k in range(n + 1)]
 
-    def _bez(p0, p1, p2, p3, n):
-        out = []
-        for k in range(n + 1):
-            t = k / n
-            s = 1 - t
-            out.append((
-                s ** 3 * p0[0] + 3 * s * s * t * p1[0] + 3 * s * t * t * p2[0] + t ** 3 * p3[0],
-                s ** 3 * p0[1] + 3 * s * s * t * p1[1] + 3 * s * t * t * p2[1] + t ** 3 * p3[1]))
-        return out
-
     def _dedup(path):
         out = []
         for p in path:
@@ -284,14 +274,18 @@ if PRESET in ("hero", "thumb"):
                 out.append(p)
         return out
 
-    # ---- band: a flat ribbon arching over the bar, cups below either side
-    right = _dedup(
-        [(0.0, 5.2), (7.5, 5.2), (15.0, 5.2)]
-        + _arc((15.0, -6.8), 12.0, 90.0, 0.0, 14)
-        + _bez((27.0, -6.8), (27.4, -30.0), (50.0, -52.0), (55.5, -69.5), 36))
+    # ---- band: a padded ribbon arch, one continuous curve over the bar
+    BAND_APEX, BAND_END_Z, BAND_W = 7.2, -69.5, 55.0
+    drop = BAND_APEX - BAND_END_Z
+    band_r = (BAND_W * BAND_W + drop * drop) / (2.0 * drop)
+    band_cz = BAND_APEX - band_r
+    end_deg = math.degrees(math.asin((BAND_END_Z - band_cz) / band_r))
+    right = [(band_r * math.cos(math.radians(a)),
+              band_cz + band_r * math.sin(math.radians(a)))
+             for a in [90.0 + (end_deg - 90.0) * k / 90.0 for k in range(91)]]
     path = _dedup([(-x, z) for x, z in reversed(right)] + right)
     sweep("band", path, 15.5, 2.6, band_mat)
-    pad = box("band_pad", (0.0, 0.0, 1.4), (23.0, 28.0, 2.8), pad_mat, bevel=1.0)
+    pad = box("band_pad", (0.0, 0.0, 2.4), (22.0, 28.0, 4.8), pad_mat, bevel=1.2)
 
     HOUSING = [
         (15.2, 0.0), (15.0, 11.0), (14.5, 18.0), (13.9, 20.9),
