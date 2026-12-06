@@ -1,6 +1,6 @@
 # Hover Perch
 
-**A desk-edge clamp that hangs your headphones in mid-air, past the edge of the desk.**
+**A desk edge clamp that hangs your headphones in mid-air, past the edge of the desk.**
 
 Three printed parts. One printed thread. No screws, tape, glue or metal hardware.
 
@@ -11,7 +11,7 @@ Three printed parts. One printed thread. No screws, tape, glue or metal hardware
 ## The idea
 
 Every headphone stand obeys the same rule: the desk has to hold it up. A stand is a
-post you put *on* the desk, so the headphones sit on the desk too — exactly where
+post you put *on* the desk, so the headphones sit on the desk too,  exactly where
 you don't want them.
 
 Hover Perch inverts the rule. It is a C-clamp that grips the **edge**, and its arm
@@ -214,4 +214,4 @@ seating allowance between the upper jaw and the desk prop, which is intentional.
   at µ = 0.20. Wet or dusty hands, or a PETG reprint with a slicker surface, will
   change the feel but not the locking (λ is well below φ).
 - **Desk edges only.** Thin hollow-core and glass tops are outside the clamp's
-  comfort zone — the same caveat as any C-clamp.
+  comfort zone,  the same caveat as any C-clamp.
